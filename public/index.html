@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCloud | Gestión Clínica en la Nube</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div>
+          <h1>MediCloud</h1>
+          <p>Sistema Web de Gestión de Citas Médicas · Unidad 4 DWI</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge badge-ssl" id="badge-proto">HTTPS / TLS Activo</span>
+        <span class="badge badge-db" id="badge-db">PostgreSQL Conectado</span>
+        <span class="badge badge-node" id="badge-node">Nodo: cargando...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="kpis">
+      <article class="kpi-card">
+        <span class="kpi-label">Total de Citas</span>
+        <strong class="kpi-value" id="kpi-total">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Programadas</span>
+        <strong class="kpi-value kpi-blue" id="kpi-prog">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Confirmadas</span>
+        <strong class="kpi-value kpi-teal" id="kpi-conf">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Completadas</span>
+        <strong class="kpi-value kpi-green" id="kpi-comp">0</strong>
+      </article>
+    </section>
+
+    <section class="content-split">
+      <div class="card">
+        <h2>Registrar Nueva Cita</h2>
+        <form id="cita-form" class="form-grid">
+          <label>
+            Nombre del Paciente
+            <input type="text" id="paciente" placeholder="Ej. Laura Patricia Gómez" required />
+          </label>
+          <label>
+            Correo o Teléfono
+            <input type="text" id="contacto" placeholder="Ej. laura.gomez@correo.mx" required />
+          </label>
+          <label>
+            Especialidad
+            <select id="especialidad" required>
+              <option value="Medicina General">Medicina General</option>
+              <option value="Cardiología">Cardiología</option>
+              <option value="Pediatría">Pediatría</option>
+              <option value="Dermatología">Dermatología</option>
+              <option value="Ginecología">Ginecología</option>
+              <option value="Traumatología">Traumatología</option>
+            </select>
+          </label>
+          <label>
+            Médico Asignado
+            <input type="text" id="medico" placeholder="Ej. Dr. Carlos Mendoza" required />
+          </label>
+          <label>
+            Fecha y Hora
+            <input type="datetime-local" id="fecha_hora" required />
+          </label>
+          <label>
+            Motivo de Consulta
+            <textarea id="motivo" rows="2" placeholder="Describe brevemente el motivo de la cita" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Guardar Cita en PostgreSQL</button>
+          <p id="form-msg" class="form-msg"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Agenda de Citas Médicas</h2>
+          <div class="filters">
+            <input type="search" id="search-input" placeholder="Buscar paciente o médico..." />
+            <select id="estado-filter">
+              <option value="Todas">Todos los estados</option>
+              <option value="Programada">Programada</option>
+              <option value="Confirmada">Confirmada</option>
+              <option value="Completada">Completada</option>
+              <option value="Cancelada">Cancelada</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Especialidad / Médico</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="citas-tbody">
+              <tr><td colspan="5" class="muted">Cargando citas desde PostgreSQL...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card infra-card">
+      <div class="card-header">
+        <div>
+          <h2>Monitor de Infraestructura Cloud, Balanceo de Cargas y Seguridad</h2>
+          <p class="muted">Telemetría en vivo del servidor de aplicaciones, base de datos PostgreSQL, dominio y certificado TLS.</p>
+        </div>
+        <button id="btn-lb-test" class="btn btn-secondary">Ejecutar Prueba de Balanceo (5 peticiones)</button>
+      </div>
+      <div class="infra-grid" id="infra-grid">
+        <div class="infra-item"><span>Dominio Público</span><strong id="inf-host">-</strong></div>
+        <div class="infra-item"><span>Protocolo / SSL</span><strong id="inf-proto">-</strong></div>
+        <div class="infra-item"><span>Réplica / Contenedor</span><strong id="inf-replica">-</strong></div>
+        <div class="infra-item"><span>Motor Base de Datos</span><strong id="inf-db">-</strong></div>
+        <div class="infra-item"><span>Latencia BD</span><strong id="inf-lat">-</strong></div>
+        <div class="infra-item"><span>Tiempo Activo (Uptime)</span><strong id="inf-uptime">-</strong></div>
+      </div>
+      <div id="lb-results" class="lb-results"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Desarrollo Web Integral · Saber Hacer Unidad 4 · Alejandro Guzmán Juárez · Infraestructura Contenerizada en la Nube
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
